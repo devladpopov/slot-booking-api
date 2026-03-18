@@ -19,7 +19,7 @@ class AvailabilityController extends Controller
         $slots = $this->slotService->getAvailableSlots();
 
         return response()->json([
-            'slots' => $slots,
+            'data' => $slots,
         ]);
     }
 }
