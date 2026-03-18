@@ -18,6 +18,20 @@ class HoldController extends Controller
         private readonly SlotService $slotService,
     ) {}
 
+    public function index(): JsonResponse
+    {
+        $holds = Hold::orderByDesc('created_at')->limit(50)->get();
+
+        return response()->json([
+            'data' => $holds->map(fn (Hold $hold) => [
+                'hold_id' => $hold->id,
+                'slot_id' => $hold->slot_id,
+                'status' => $hold->status->value,
+                'expires_at' => $hold->expires_at?->toIso8601String(),
+            ]),
+        ]);
+    }
+
     public function store(Request $request, Slot $slot): JsonResponse
     {
         $idempotencyKey = $request->header('Idempotency-Key');

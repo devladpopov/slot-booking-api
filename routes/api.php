@@ -10,6 +10,12 @@ Route::prefix('slots')->group(function () {
 });
 
 Route::prefix('holds')->group(function () {
+    Route::get('/', [HoldController::class, 'index']);
     Route::post('{hold}/confirm', [HoldController::class, 'confirm']);
     Route::delete('{hold}', [HoldController::class, 'destroy']);
+});
+
+Route::post('admin/reset', function () {
+    Illuminate\Support\Facades\Artisan::call('migrate:fresh', ['--seed' => true, '--force' => true]);
+    return response()->json(['message' => 'Database reset complete']);
 });
